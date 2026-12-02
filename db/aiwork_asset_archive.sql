@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS `aiv_aiwork_asset_archive` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `uniacid` INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '应用ID',
+  `adminid` INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '发起管理员ID',
+  `status` VARCHAR(16) NOT NULL DEFAULT 'queued' COMMENT 'queued/processing/ready/failed/expired',
+  `items_json` MEDIUMTEXT NOT NULL COMMENT '所选资产JSON',
+  `total_count` SMALLINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '资产总数',
+  `success_count` SMALLINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '成功数量',
+  `failed_count` SMALLINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '失败数量',
+  `archive_path` VARCHAR(500) NOT NULL DEFAULT '' COMMENT '归档对象路径',
+  `storage` VARCHAR(32) NOT NULL DEFAULT '' COMMENT '存储类型标识',
+  `storage_uniacid` INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '存储配置所属应用',
+  `archive_size` BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '归档文件字节数',
+  `error` VARCHAR(500) NOT NULL DEFAULT '' COMMENT '失败原因',
+  `expires_at` DATETIME NULL COMMENT '下载链接过期时间',
+  `finished_at` DATETIME NULL COMMENT '打包完成时间',
+  `cleaned_at` DATETIME NULL COMMENT '过期资源清理时间',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_archive_admin` (`uniacid`, `adminid`, `id`),
+  KEY `idx_archive_expire` (`status`, `expires_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='AI资产ZIP归档任务';

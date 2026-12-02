@@ -1,0 +1,1 @@
+import{i as s,t as a}from"./vue-chunks-D9TXdl9J.js";const i="application/x-aiwork-content",n=Symbol("aiwork-canvas-actions"),c=o=>{a(n,o)},r=()=>{const o=s(n);if(!o)throw new Error("CanvasActions 未初始化");return o};export{i as C,c as p,r as u};

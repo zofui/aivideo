@@ -1,0 +1,1 @@
+import{_ as r}from"./Error.vue_vue_type_script_setup_true_lang-C7Ncf7cu.js";import{x as e,G as s,u as c,z as t}from"./vue-chunks-D9TXdl9J.js";import"./index-D0cgkrA1.js";import"./element-plus-DbucfoXN.js";const f=e({__name:"authsuccess",setup(a){const o=()=>{window.close()};return(n,p)=>(t(),s(c(r),{type:"authsuccess",onErrorClick:o}))}});export{f as default};

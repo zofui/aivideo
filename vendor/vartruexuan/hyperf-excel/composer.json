@@ -1,0 +1,69 @@
+{
+    "name": "vartruexuan/hyperf-excel",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "php",
+        "hyperf",
+        "excel",
+        "export",
+        "import"
+    ],
+    "description": "Excel 同步/异步智能配置导入导出组件，为 Hyperf 框架提供强大的 Excel 处理能力,支持无限极列头配置,页码、列头、列样式配置。",
+    "autoload": {
+        "psr-4": {
+            "Vartruexuan\\HyperfExcel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HyperfTest\\": "tests"
+        },
+        "files": [
+            "./src/Functions.php"
+        ]
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "hyperf/redis": "~3.1.0",
+        "hyperf/async-queue": "~3.1.0",
+        "hyperf/filesystem": "~3.1.0",
+        "hyperf/contract": "~3.1.0",
+        "hyperf/support": "~3.1.0",
+        "hyperf/codec": "~3.1.0",
+        "hyperf/logger": "~3.1.0",
+        "hyperf/event": "~3.1.0",
+        "hyperf/command": "~3.1.0",
+        "overtrue/http": "^1.2",
+        "psr/container": "^1.0 || ^2.0",
+        "psr/event-dispatcher": "^1.0",
+        "ramsey/uuid": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "mockery/mockery": "^1.0",
+        "phpstan/phpstan": "^1.0",
+        "phpunit/phpunit": ">=7.0",
+        "swoole/ide-helper": "^4.5"
+    },
+    "suggest": {
+        "swow/swow": "Required to create swow components."
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit -c phpunit.xml --colors=always",
+        "analyse": "phpstan analyse --memory-limit 1024M -l 0 ./src",
+        "cs-fix": "php-cs-fixer fix $1"
+    },
+    "extra": {
+        "hyperf": {
+            "config": "Vartruexuan\\HyperfExcel\\ConfigProvider"
+        }
+    }
+}
